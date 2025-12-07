@@ -1,0 +1,30 @@
+<% include('layout', { body: '' }) %>
+
+<a href="/items/new">+ Nuevo artículo</a>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr><th>Código</th><th>Nombre</th><th>Foto</th><th>Cantidad</th><th>Precio</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    <% items.forEach(item => { %>
+      <tr>
+        <td><%= item.codigo %></td>
+        <td><a href="/items/<%= item._id %>"><%= item.nombre %></a></td>
+        <td>
+          <% if (item.foto) { %>
+            <img src="<%= item.foto %>" alt="foto" style="height:50px;">
+          <% } %>
+        </td>
+        <td><%= item.cantidad %></td>
+        <td>$<%= item.precio.toFixed(2) %></td>
+        <td>
+          <a href="/items/<%= item._id %>/edit">Editar</a>
+          <form method="POST" action="/items/<%= item._id %>?_method=DELETE" style="display:inline">
+            <button type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

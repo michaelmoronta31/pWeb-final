@@ -1,0 +1,12 @@
+<% include('layout', { body: '' }) %>
+<h2>Editar artículo</h2>
+<form action="/items/<%= item._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+  <label>Código: <input name="codigo" value="<%= item.codigo %>" required></label><br>
+  <label>Nombre: <input name="nombre" value="<%= item.nombre %>" required></label><br>
+  <% if (item.foto) { %><img src="<%= item.foto %>" style="height:80px;"><br><% } %>
+  <label>Foto nueva: <input type="file" name="foto" accept="image/*"></label><br>
+  <label>Descripción: <textarea name="descripcion"><%= item.descripcion %></textarea></label><br>
+  <label>Cantidad: <input name="cantidad" type="number" min="0" value="<%= item.cantidad %>" required></label><br>
+  <label>Precio: <input name="precio" type="number" min="0" step="0.01" value="<%= item.precio %>" required></label><br>
+  <button type="submit">Actualizar</button>
+</form>
